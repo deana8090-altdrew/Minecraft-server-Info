@@ -1,6 +1,6 @@
 {
   "name": "minecraft-server-info-bot",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Discord bot for displaying Minecraft server plugins and resource packs.",
   "main": "index.js",
   "scripts": {

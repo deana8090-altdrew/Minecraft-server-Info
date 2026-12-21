@@ -31,6 +31,9 @@ const commands = [
     .setName("resources")
     .setDescription("Show the server's installed resource packs."),
   new SlashCommandBuilder()
+    .setName("datapacks")
+    .setDescription("Show the server's installed datapacks."),
+  new SlashCommandBuilder()
     .setName("help")
     .setDescription("Show this bot's commands.")
 ].map(command => command.toJSON());
@@ -48,27 +51,35 @@ function loadList(filename) {
 }
 
 function makePages(type, items) {
-  const label = type === "plugin" ? "Installed Plugins" : "Installed Resource Packs";
-  const emoji = type === "plugin" ? "🧩" : "📦";
+  const category = {
+    plugin: { label: "Installed Plugins", emoji: "🧩", color: 0x5865F2, file: "plugins.json" },
+    resources: { label: "Installed Resource Packs", emoji: "🎨", color: 0x2ECC71, file: "resources.json" },
+    datapacks: { label: "Installed Datapacks", emoji: "📦", color: 0xF1C40F, file: "datapacks.json" }
+  }[type];
+  const { label, emoji, color, file } = category;
   const pageSize = 10;
   const pages = [];
 
   if (items.length === 0) {
     const embed = new EmbedBuilder()
-      .setColor(type === "plugin" ? 0x5865F2 : 0x2ECC71)
+      .setColor(color)
       .setTitle(`${emoji} ${label}`)
       .setDescription(
         type === "plugin"
           ? "No plugins have been added to the bot's list yet."
-          : "No resource packs have been added to the bot's list yet."
+          : type === "resources"
+            ? "No resource packs have been added to the bot's list yet."
+            : "No datapacks have been added to the bot's list yet."
       )
       .addFields({
         name: "How to update this list",
         value: type === "plugin"
           ? "Add plugin entries to `plugins.json`, then restart or redeploy the bot."
-          : "Add resource pack entries to `resources.json`, then restart or redeploy the bot."
+          : type === "resources"
+            ? "Add resource pack entries to `resources.json`, then restart or redeploy the bot."
+            : "Add datapack entries to `datapacks.json`, then restart or redeploy the bot."
       })
-      .setFooter({ text: "Minecraft Server Info • v1.0.0" });
+      .setFooter({ text: "Minecraft Server Info • v1.1.0" });
     return [embed];
   }
 
@@ -78,10 +89,10 @@ function makePages(type, items) {
     const totalPages = Math.ceil(items.length / pageSize);
 
     const embed = new EmbedBuilder()
-      .setColor(type === "plugin" ? 0x5865F2 : 0x2ECC71)
+      .setColor(color)
       .setTitle(`${emoji} ${label}`)
       .setDescription(`Showing **${i + 1}–${i + chunk.length}** of **${items.length}** entries.`)
-      .setFooter({ text: `Page ${pageNumber}/${totalPages} • Minecraft Server Info v1.0.0` });
+      .setFooter({ text: `Page ${pageNumber}/${totalPages} • Minecraft Server Info v1.1.0` });
 
     for (const item of chunk) {
       const details = [];
@@ -122,7 +133,11 @@ function makeButtons(page, totalPages, ownerId, type) {
 }
 
 async function showList(interaction, type) {
-  const filename = type === "plugin" ? "plugins.json" : "resources.json";
+  const filename = type === "plugin"
+    ? "plugins.json"
+    : type === "resources"
+      ? "resources.json"
+      : "datapacks.json";
   const items = loadList(filename);
   const pages = makePages(type, items);
   let currentPage = 0;
@@ -188,6 +203,8 @@ client.on("interactionCreate", async interaction => {
       await showList(interaction, "plugin");
     } else if (interaction.commandName === "resources") {
       await showList(interaction, "resources");
+    } else if (interaction.commandName === "datapacks") {
+      await showList(interaction, "datapacks");
     } else if (interaction.commandName === "help") {
       const embed = new EmbedBuilder()
         .setColor(0x5865F2)
@@ -196,9 +213,10 @@ client.on("interactionCreate", async interaction => {
         .addFields(
           { name: "/plugin", value: "Displays the installed plugin list.", inline: true },
           { name: "/resources", value: "Displays the installed resource pack list.", inline: true },
-          { name: "Updating the lists", value: "Edit `plugins.json` or `resources.json` in the bot's GitHub repository, then redeploy." }
+          { name: "/datapacks", value: "Displays the installed datapack list.", inline: true },
+          { name: "Updating the lists", value: "Edit `plugins.json`, `resources.json`, or `datapacks.json` in the bot's GitHub repository, then redeploy." }
         )
-        .setFooter({ text: "Version 1.0.0" });
+        .setFooter({ text: "Version 1.1.0" });
       await interaction.reply({ embeds: [embed] });
     }
   } catch (error) {
