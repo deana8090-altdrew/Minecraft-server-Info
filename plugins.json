@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "name": "Simple Voice Chat",
+    "version": "2.6.28",
+    "description": "A working voice chat in minecraft!",
+    "author": "henkelmax, BreadLoaf, Stridey",
+    "url": "https://aternos.org/content/project/mR2JN2Z1K4JH0rdd"
+  },
+  {
+    "name":"SkinRestorer",
+    "version":"15.12.7",
+    "description":"Ability to restore/change skins on servers (offline and online mode)",
+    "author":"SRTeam",
+    "url": "https://aternos.org/content/project/B0czFmqg4dUuJGkS"
+  },
+  {
+    "name":"Spark",
+    "version":"1.10.119",
+    "description":"spark is a performance profiler for minecraft clients, servers and proxies",
+    "author":"lucko",
+    "url":"https://aternos.org/content/project/Bfy0wwB1ro9bhxoq"
+  },
+  {
+    "name":"ViaBackwards",
+    "version":"5.13.2",
+    "description":"Allow older version to connect to your minecraft server",
+    "author":"kennytv, ViaVersion, EnZaXD, creeper123123321, florianreuth",
+    "url":"https://aternos.org/content/project/WknjI1TTVMlSxyQI"
+  },
+  {
+    "name":"ViaRewind",
+    "version":"4.2.2-SNAPSHOT",
+    "description":"ViaVersion addon to allow 1.8.x and 1.7.x clients on newer server versions",
+    "author":"EnZaXD, ViaVersion, creeper123123321, Gerrygames, florianreuth",
+    "url":"https://aternos.org/content/project/v4jiy9q9DaH7Ph6l"
+  },
+  {
+    "name":"ViaVersion",
+    "version":"5.13.3-SNAPSHOT",
+    "description":"Allow newer version to connect, why lose players after a minecraft update?",
+    "author":"FormallyMyles, ViaVersion, kennytv, EnZaXD, creeper123123321, florianreuth",
+    "url":"https://aternos.org/content/project/L11HK9uiRNNMwghB"
+  }
+]
