@@ -49,7 +49,10 @@
     "url":"https://aternos.org/content/project/1rQa3KvYLKUq2B5E"
   },
   {
-    "name":"Fast Chunk Pregenator",
+    "name":"Fast Chunk Pregenerator",
     "version":"?",
-    "description":"
+    "description":"Generate chunks|Sync/Async|Pregen filter for high performance",
+    "author":"7smile7",
+    "url":"https://aternos.org/content/project/yunAr61AQ3t1QKQg"
+  }
 ]
