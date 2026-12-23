@@ -40,5 +40,16 @@
     "description":"Allow newer version to connect, why lose players after a minecraft update?",
     "author":"FormallyMyles, ViaVersion, kennytv, EnZaXD, creeper123123321, florianreuth",
     "url":"https://aternos.org/content/project/L11HK9uiRNNMwghB"
-  }
+  },
+  {
+    "name":"CleaLagg",
+    "version":"?",
+    "description":"A new perfect way to clear common lag in your server",
+    "author":"bob71",
+    "url":"https://aternos.org/content/project/1rQa3KvYLKUq2B5E"
+  },
+  {
+    "name":"Fast Chunk Pregenator",
+    "version":"?",
+    "description":"
 ]
